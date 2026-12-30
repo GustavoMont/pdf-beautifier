@@ -17,8 +17,12 @@ const textsPath = resolve("texts.txt");
 const extractedLines = texts.flatMap((pageText) => pageText.split(/\r?\n/));
 await writeFile(textsPath, extractedLines.join("\n"), "utf8");
 
-console.log(`Textos extraídos em ${textsPath}. Edite uma linha por item do array.`);
-await waitForManualEdit("Edição manual do TXT: pressione Enter para gerar o PDF...");
+console.log(
+  `Textos extraídos em ${textsPath}. Edite uma linha por item do array.`,
+);
+await waitForManualEdit(
+  "Edição manual do TXT: pressione Enter para gerar o PDF...",
+);
 
 const editedLines = (await readFile(textsPath, "utf8")).split(/\r?\n/);
 await unlink(textsPath);
