@@ -3,6 +3,7 @@
 import { PDFParse } from "pdf-parse";
 import { resolve } from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
+import { createPdf } from "./utils/create-pdf.js";
 
 const filePath = resolve("data-sample", "sample", "plano_leitura_rmm.pdf");
 
@@ -40,3 +41,6 @@ htmlContent += `
 await writeFile(resolve("data-sample", "results", "html.html"), htmlContent);
 
 console.log("HTML CRIADO!!!!");
+
+const pdfPath = await createPdf(htmlContent);
+console.log(`PDF CRIADO: ${pdfPath}`);
