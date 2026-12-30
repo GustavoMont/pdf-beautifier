@@ -9,15 +9,92 @@ function escapeHtml(text) {
     .replaceAll("'", "&#39;");
 }
 
+function normalizeLines(texts) {
+  return texts
+    .flatMap((text) => text.split(/\r?\n/))
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function getItemNumber(line) {
+  const match = line.match(/^(\d+)\s*\.?\s*(.*)$/);
+  if (!match) return null;
+
+  return { number: match[1], content: match[2].trim() };
+}
+
+function getListItems(content) {
+  if (!content) return [];
+
+  const items = [];
+  const pattern = /(?:^|[\s.])((?:\d+\s*)?[\p{L}]+)\s+(\d+(?:[:.-]\d+)*)/gu;
+
+  for (const match of content.matchAll(pattern)) {
+    const label = match[1].replace(/\s+/g, " ").trim();
+    const number = match[2];
+
+    if (label.toLocaleLowerCase() === "e" && items.length > 0) {
+      items[items.length - 1] += ` e ${number}`;
+      continue;
+    }
+
+    items.push(`${label} ${number}`);
+  }
+
+  return items.length > 0 ? items : [content];
+}
+
+function createSection(title, entries, sectionIndex) {
+  const itemCount = Math.max(1, ...entries.map(({ items }) => items.length));
+  const rows = entries.map(({ number, items }) => {
+    const listItems = items
+      .map((item) => `<li class="reading-item">${escapeHtml(item)}</li>`)
+      .join("");
+
+    return `<li class="entry-item">
+  <span class="entry-number">${escapeHtml(number)}</span>
+  <ul class="reading-list" style="--item-count: ${itemCount}">${listItems}</ul>
+</li>`;
+  }).join("\n");
+
+  return `<section class="list-section" aria-labelledby="section-${sectionIndex}">
+  <h2 class="list-title" id="section-${sectionIndex}">${escapeHtml(title)}</h2>
+  <ol class="entry-list">
+${rows}
+  </ol>
+</section>`;
+}
+
+function addSection(sections, title, entries) {
+  if (!title) return;
+  sections.push(createSection(title, entries, sections.length + 1));
+}
+
 export function createHtml(texts) {
-  const content = texts
-    .flatMap((text) => text.split("\n"))
-    .filter((line) => line.trim())
-    .map((line) => {
-      const tag = /^\d/.test(line) ? "p" : "h3";
-      return `<${tag}>${escapeHtml(line.trim())}</${tag}>`;
-    })
-    .join("\n");
+  const sections = [];
+  let currentTitle = "";
+  let currentEntries = [];
+
+  for (const line of normalizeLines(texts)) {
+    const item = getItemNumber(line);
+
+    if (item) {
+      currentTitle ||= "Lista";
+      currentEntries.push({ number: item.number, items: getListItems(item.content) });
+      continue;
+    }
+
+    if (!currentTitle) {
+      currentTitle = line;
+      continue;
+    }
+
+    addSection(sections, currentTitle, currentEntries);
+    currentTitle = line;
+    currentEntries = [];
+  }
+
+  addSection(sections, currentTitle, currentEntries);
 
   return `<!doctype html>
 <html lang="pt-BR">
@@ -25,7 +102,9 @@ export function createHtml(texts) {
   <meta charset="UTF-8">
 </head>
 <body>
-${content}
+<main class="document">
+${sections.join("\n")}
+</main>
 </body>
 </html>
 `;
