@@ -15,8 +15,8 @@ export async function createPdf(htmlContent, outputPath = DEFAULT_OUTPUT_PATH) {
     await page.setContent(htmlContent, { waitUntil: "load" });
     await page.pdf({
       path: pdfPath,
-      format: "A3",
-      landscape: true,
+      format: "A4",
+      landscape: false,
       printBackground: true,
     });
   } finally {
