@@ -4,6 +4,7 @@ import { PDFParse } from "pdf-parse";
 import { resolve } from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
 import { createPdf } from "./utils/create-pdf.js";
+import { embedStyles } from "./utils/embed-styles.js";
 
 const filePath = resolve("data-sample", "sample", "plano_leitura_rmm.pdf");
 
@@ -16,6 +17,8 @@ const { pages } = await parser.getText();
 
 let htmlContent = `
 <html>
+<head>
+</head>
 
 <body>
 
@@ -37,6 +40,8 @@ htmlContent += `
 </body>
 </html>
 `;
+
+htmlContent = await embedStyles(htmlContent);
 
 await writeFile(resolve("data-sample", "results", "html.html"), htmlContent);
 
