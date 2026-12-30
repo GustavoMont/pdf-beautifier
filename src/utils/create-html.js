@@ -1,5 +1,7 @@
 "use strict";
 
+import { createCalendar } from "./create-calendar.js";
+
 function escapeHtml(text) {
   return text
     .replaceAll("&", "&amp;")
@@ -51,7 +53,7 @@ function createSection(title, entries, sectionIndex) {
       .map((item) => `<li class="reading-item">${escapeHtml(item)}</li>`)
       .join("");
 
-    return `<li class="entry-item">
+    return `<li class="entry-item" id="reading-${sectionIndex}-${number}">
   <span class="entry-number">${escapeHtml(number)}</span>
   <ul class="reading-list" style="--item-count: ${itemCount}">${listItems}</ul>
 </li>`;
@@ -67,7 +69,7 @@ ${rows}
 
 function addSection(sections, title, entries) {
   if (!title) return;
-  sections.push(createSection(title, entries, sections.length + 1));
+  sections.push({ title, entries });
 }
 
 export function createHtml(texts) {
@@ -96,6 +98,11 @@ export function createHtml(texts) {
 
   addSection(sections, currentTitle, currentEntries);
 
+  const sectionHtml = sections
+    .map(({ title, entries }, index) => createSection(title, entries, index + 1))
+    .join("\n");
+  const calendarHtml = createCalendar(sections);
+
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -103,7 +110,8 @@ export function createHtml(texts) {
 </head>
 <body>
 <main class="document">
-${sections.join("\n")}
+${calendarHtml}
+${sectionHtml}
 </main>
 </body>
 </html>
