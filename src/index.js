@@ -8,6 +8,7 @@ const filePath = resolve("data-sample", "sample", "plano_leitura_rmm.pdf");
 
 const fileBuffer = await readFile(filePath);
 
+console.log("Lendo PDF...");
 const parser = new PDFParse({ data: fileBuffer });
 
 const { pages } = await parser.getText();
@@ -20,6 +21,7 @@ let htmlContent = `
 
 `;
 
+console.log("Transformando em HTML...");
 for await (const { text: pageText } of pages) {
   const pageLines = pageText.split("\n");
 
@@ -36,3 +38,5 @@ htmlContent += `
 `;
 
 await writeFile(resolve("data-sample", "results", "html.html"), htmlContent);
+
+console.log("HTML CRIADO!!!!");
