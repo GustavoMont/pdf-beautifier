@@ -1,45 +1,19 @@
 "use strict";
 
-import { PDFParse } from "pdf-parse";
 import { resolve } from "node:path";
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { createPdf } from "./utils/create-pdf.js";
+import { createHtml } from "./utils/create-html.js";
 import { embedStyles } from "./utils/embed-styles.js";
+import { readPdf } from "./utils/read-pdf.js";
 
 const filePath = resolve("data-sample", "sample", "plano_leitura_rmm.pdf");
 
-const fileBuffer = await readFile(filePath);
-
 console.log("Lendo PDF...");
-const parser = new PDFParse({ data: fileBuffer });
-
-const { pages } = await parser.getText();
-
-let htmlContent = `
-<html>
-<head>
-</head>
-
-<body>
-
-
-`;
+const texts = await readPdf(filePath);
 
 console.log("Transformando em HTML...");
-for await (const { text: pageText } of pages) {
-  const pageLines = pageText.split("\n");
-
-  for (const line of pageLines) {
-    if (!line) continue;
-    const tag = line[0]?.match(/\d/) ? "p" : "h3";
-    htmlContent += `<${tag}>${line.replace("\n", "")}</${tag}>\n`;
-  }
-}
-
-htmlContent += `
-</body>
-</html>
-`;
+let htmlContent = createHtml(texts);
 
 htmlContent = await embedStyles(htmlContent);
 
