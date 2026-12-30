@@ -2,15 +2,18 @@
   "name": "extract-pdf-content",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
   }
 }
