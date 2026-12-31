@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { askWeekNumber } from "../utils/ask-week-number.js";
+import { editTextManually } from "../utils/edit-text-manually.js";
 import { readPdf } from "../utils/read-pdf.js";
 
 const DEFAULT_SOURCE_PATH = resolve(
@@ -12,8 +13,11 @@ export async function executeWeekReadTask({
   sourcePath = DEFAULT_SOURCE_PATH,
 } = {}) {
   console.log("Lendo PDF...");
-  const text = await readPdf(sourcePath);
+  const texts = await readPdf(sourcePath);
   const weekNumber = await askWeekNumber();
+  const editedTexts = await editTextManually(texts);
 
-  console.log({ text, weekNumber });
+
+
+  
 }
