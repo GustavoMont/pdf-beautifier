@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import {
   closeTerminalInput,
   readTerminalInput,
-} from "#/utils/read-terminal-input.js";
+} from "#/utils/input/read-terminal-input.js";
 
 const sourcePath = resolve("data-sample", "sample", "sample.pdf");
 

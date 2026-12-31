@@ -1,12 +1,12 @@
 import { resolve } from "node:path";
-import { askWeekNumber } from "#/utils/ask-week-number.js";
-import { editTextManually } from "#/utils/edit-text-manually.js";
-import { getWeekTexts } from "#/utils/get-week-texts.js";
-import { getWeekDates } from "#/utils/get-week-dates.js";
-import { createWeekHtml } from "#/utils/create-week-html.js";
-import { createWeekImage } from "#/utils/create-week-image.js";
-import { embedStyles } from "#/utils/embed-styles.js";
-import { readPdf } from "#/utils/read-pdf.js";
+import { askWeekNumber } from "#/utils/input/ask-week-number.js";
+import { editTextManually } from "#/utils/input/edit-text-manually.js";
+import { getWeekTexts } from "#/utils/data/get-week-texts.js";
+import { getWeekDates } from "#/utils/data/get-week-dates.js";
+import { createWeekHtml } from "#/utils/rendering/create-week-html.js";
+import { createWeekImage } from "#/utils/rendering/create-week-image.js";
+import { embedStyles } from "#/utils/rendering/embed-styles.js";
+import { readPdf } from "#/utils/documents/read-pdf.js";
 
 export async function executeWeekReadTask({ sourcePath } = {}) {
   console.log("Lendo PDF...");
