@@ -1,15 +1,8 @@
-import { resolve } from "node:path";
 import { createPdf } from "../utils/create-pdf.js";
 import { createHtml } from "../utils/create-html.js";
 import { editTextManually } from "../utils/edit-text-manually.js";
 import { embedStyles } from "../utils/embed-styles.js";
 import { readPdf } from "../utils/read-pdf.js";
-
-const DEFAULT_SOURCE_PATH = resolve(
-  "data-sample",
-  "sample",
-  "plano_leitura_rmm.pdf",
-);
 
 async function extractTexts(sourcePath) {
   console.log("Lendo PDF...");
@@ -30,7 +23,7 @@ async function exportPdf(htmlContent, outputPath) {
 }
 
 export async function createReadingPlanPdf({
-  sourcePath = DEFAULT_SOURCE_PATH,
+  sourcePath,
   outputPath,
 } = {}) {
   const editedLines = await extractTexts(sourcePath);

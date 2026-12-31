@@ -1,9 +1,16 @@
+import { resolve } from "node:path";
 import { createReadingPlanPdf } from "./facades/reading-plan-facade.js";
 import { executeWeekReadTask } from "./facades/week-read-facade.js";
 import {
   closeTerminalInput,
   readTerminalInput,
 } from "./utils/read-terminal-input.js";
+
+const sourcePath = resolve(
+  "data-sample",
+  "sample",
+  "Leitura-Anual-da-Biblia-Cronologica_compressed.pdf",
+);
 
 const tasks = [
   {
@@ -46,7 +53,7 @@ try {
       continue;
     }
 
-    await selectedTask.run();
+    await selectedTask.run({ sourcePath });
   }
 } finally {
   closeTerminalInput();
