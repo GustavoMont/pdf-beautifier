@@ -9,7 +9,7 @@ import {
 const sourcePath = resolve(
   "data-sample",
   "sample",
-  "Leitura-Anual-da-Biblia-Cronologica_compressed.pdf",
+  "sample.pdf",
 );
 
 const tasks = [
