@@ -1,4 +1,5 @@
 import { createReadingPlanPdf } from "./facades/reading-plan-facade.js";
+import { executeWeekReadTask } from "./facades/week-read-facade.js";
 import {
   closeTerminalInput,
   readTerminalInput,
@@ -9,6 +10,11 @@ const tasks = [
     id: "1",
     label: "Gerar PDF do plano de leitura",
     run: createReadingPlanPdf,
+  },
+  {
+    id: "2",
+    label: "Leitura da semana",
+    run: executeWeekReadTask,
   },
   {
     id: "0",
