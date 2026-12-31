@@ -1,3 +1,19 @@
-export function executeWeekReadTask() {
-  console.log("EXECUTEI A TASK");
+import { resolve } from "node:path";
+import { askWeekNumber } from "../utils/ask-week-number.js";
+import { readPdf } from "../utils/read-pdf.js";
+
+const DEFAULT_SOURCE_PATH = resolve(
+  "data-sample",
+  "sample",
+  "plano_leitura_rmm.pdf",
+);
+
+export async function executeWeekReadTask({
+  sourcePath = DEFAULT_SOURCE_PATH,
+} = {}) {
+  console.log("Lendo PDF...");
+  const text = await readPdf(sourcePath);
+  const weekNumber = await askWeekNumber();
+
+  console.log({ text, weekNumber });
 }
