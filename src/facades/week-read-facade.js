@@ -2,6 +2,9 @@ import { resolve } from "node:path";
 import { askWeekNumber } from "../utils/ask-week-number.js";
 import { editTextManually } from "../utils/edit-text-manually.js";
 import { getWeekTexts } from "../utils/get-week-texts.js";
+import { getWeekDates } from "../utils/get-week-dates.js";
+import { createWeekHtml } from "../utils/create-week-html.js";
+import { createWeekImage } from "../utils/create-week-image.js";
 import { readPdf } from "../utils/read-pdf.js";
 
 const DEFAULT_SOURCE_PATH = resolve(
@@ -18,6 +21,12 @@ export async function executeWeekReadTask({
   const weekNumber = await askWeekNumber();
   const editedTexts = await editTextManually(texts);
   const weekTexts = getWeekTexts(editedTexts, weekNumber);
+  const weekDates = getWeekDates(editedTexts, weekNumber);
 
-  console.log({ weekTexts, weekNumber });
+  const weekHtml = createWeekHtml(weekTexts, weekDates);
+  const imagePath = await createWeekImage(
+    weekHtml,
+    resolve("data-sample", "results", `week-read.png`),
+  );
+  console.log(`Imagem da semana criada em ${imagePath}.`);
 }
