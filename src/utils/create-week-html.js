@@ -31,10 +31,16 @@ export function createWeekHtml(weekTexts, weekDates = []) {
       const entry = getDayEntry(text, index);
       const date = weekDates[index];
       const heading = `Dia ${date?.day ?? entry.day}`;
+      const readings = entry.readings
+        .split(";")
+        .map((reading) => reading.trim())
+        .filter(Boolean)
+        .map((reading) => `<span class="reading">${escapeHtml(reading)}</span>`)
+        .join("");
 
-      return `    <section>
-      <h2>${escapeHtml(heading)}</h2>
-      <p>${escapeHtml(entry.readings)}</p>
+      return `      <section class="day-card">
+        <h2>${escapeHtml(heading)}</h2>
+        <div class="readings">${readings}</div>
     </section>`;
     })
     .join("\n");
@@ -49,8 +55,12 @@ export function createWeekHtml(weekTexts, weekDates = []) {
 </head>
 <body>
   <main>
-    <h1>${escapeHtml(title)}</h1>
-    <div>
+    <header>
+      <p class="eyebrow">Plano de leitura</p>
+      <h1>${escapeHtml(title)}</h1>
+      <div class="rule" aria-hidden="true"></div>
+    </header>
+    <div class="days">
 ${days}
     </div>
   </main>

@@ -5,17 +5,10 @@ import { getWeekTexts } from "../utils/get-week-texts.js";
 import { getWeekDates } from "../utils/get-week-dates.js";
 import { createWeekHtml } from "../utils/create-week-html.js";
 import { createWeekImage } from "../utils/create-week-image.js";
+import { embedStyles } from "../utils/embed-styles.js";
 import { readPdf } from "../utils/read-pdf.js";
 
-const DEFAULT_SOURCE_PATH = resolve(
-  "data-sample",
-  "sample",
-  "plano_leitura_rmm.pdf",
-);
-
-export async function executeWeekReadTask({
-  sourcePath = DEFAULT_SOURCE_PATH,
-} = {}) {
+export async function executeWeekReadTask({ sourcePath } = {}) {
   console.log("Lendo PDF...");
   const texts = await readPdf(sourcePath);
   const weekNumber = await askWeekNumber();
@@ -23,7 +16,10 @@ export async function executeWeekReadTask({
   const weekTexts = getWeekTexts(editedTexts, weekNumber);
   const weekDates = getWeekDates(editedTexts, weekNumber);
 
-  const weekHtml = createWeekHtml(weekTexts, weekDates);
+  const weekHtml = await embedStyles(
+    createWeekHtml(weekTexts, weekDates),
+    resolve("src", "styles", "week-read.css"),
+  );
   const imagePath = await createWeekImage(
     weekHtml,
     resolve("data-sample", "results", `week-read.png`),
