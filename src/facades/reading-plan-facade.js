@@ -1,8 +1,8 @@
-import { createPdf } from "../utils/create-pdf.js";
-import { createHtml } from "../utils/create-html.js";
-import { editTextManually } from "../utils/edit-text-manually.js";
-import { embedStyles } from "../utils/embed-styles.js";
-import { readPdf } from "../utils/read-pdf.js";
+import { createPdf } from "#/utils/documents/create-pdf.js";
+import { createHtml } from "#/utils/rendering/create-html.js";
+import { editTextManually } from "#/utils/input/edit-text-manually.js";
+import { embedStyles } from "#/utils/rendering/embed-styles.js";
+import { readPdf } from "#/utils/documents/read-pdf.js";
 
 async function extractTexts(sourcePath) {
   console.log("Lendo PDF...");

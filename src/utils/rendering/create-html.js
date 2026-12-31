@@ -1,6 +1,6 @@
 "use strict";
 
-import { createCalendar } from "./create-calendar.js";
+import { createCalendar } from "#/utils/rendering/create-calendar.js";
 
 function escapeHtml(text) {
   return text
